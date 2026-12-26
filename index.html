@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1b2826">
+  <title>明湖漫步 · 无锡学院</title>
+  <style>
+    *{box-sizing:border-box}html,body{overflow:hidden;margin:0;width:100%;height:100%;background:#25362c;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+    #game{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+    #game:active{cursor:grabbing}
+    #load{position:fixed;inset:0;z-index:99;display:grid;align-content:center;justify-items:center;transition:opacity .42s;background:linear-gradient(#16272855,#12242a80),url('./art/sky.webp') center 27%/cover;color:#fff;pointer-events:none}
+    #load h1{font:600 clamp(34px,5vw,62px) "Noto Serif CJK SC",serif;letter-spacing:.26em;margin:0 -.26em 6px 0}
+    #load small{font-size:clamp(14px,1.2vw,17px);line-height:1.5;letter-spacing:.08em;text-shadow:0 1px 4px #12242aaa;margin-bottom:22px}
+    #load b{font-size:14px;letter-spacing:.54em;margin-right:-.54em}
+    #load span{font-size:13px;letter-spacing:.15em;margin-top:20px}
+    #load span{max-width:min(94vw,570px);text-align:center;line-height:1.65;overflow-wrap:anywhere}
+    #load button{margin-top:12px;pointer-events:auto;cursor:pointer;color:#183240;border:0;background:#f3fbff;padding:10px 24px;border-radius:24px;font-weight:600}
+    #load i{width:210px;height:2px;background:#ffffff47}
+    #load em{height:100%;display:block;background:#fff;transition:width .25s;width:6%}
+  </style>
+  <script type="module" crossorigin src="./assets/campus.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/campus.css">
+</head>
+<body>
+  <canvas id="game" aria-label="无锡学院三维校园"></canvas>
+  <div id="load"><b>无锡学院</b><h1>锡院漫游</h1><small>© 物联网工程学院</small><i><em></em></i><span>正在走进校园</span></div>
+  <script>
+    if (window.DecompressionStream && Blob.prototype.stream) {
+      window.campusPacks=[0,1,2,3].map(async id=>{
+        try {
+          const response=await fetch('./assets/models-'+id+'.bin')
+          return response.ok ? await response.arrayBuffer() : null
+        } catch { return null }
+      })
+    }
+  </script>
+</body>
+</html>
